@@ -1,0 +1,60 @@
+vector_database:
+  type: faiss
+  path: ./data/vectors
+  embedding_model: BAAI/bge-small-zh-v1.5
+  embedding_dim: 512
+  index_type: L2
+  nlist: 100
+  nprobe: 10
+
+llm:
+  type: llama_cpp
+  model_path: ./models/llm
+  model_name: null
+  max_tokens: 2048
+  temperature: 0.7
+  top_p: 0.95
+  top_k: 40
+  repeat_penalty: 1.1
+  context_window: 4096
+  n_ctx: 4096
+  n_threads: 4
+  use_gpu: true
+  gpu_layers: -1
+
+ocr:
+  engine: paddleocr
+  language: ch
+  use_gpu: true
+  det_model_dir: null
+  rec_model_dir: null
+  cls_model_dir: null
+  use_angle_cls: true
+  det_db_thresh: 0.3
+  det_db_box_thresh: 0.5
+  det_db_unclip_ratio: 1.6
+
+output:
+  default_format: json
+  output_dir: ./data/outputs
+  encoding: utf-8
+  indent: 2
+
+document:
+  supported_formats:
+    - .pdf
+    - .docx
+    - .doc
+    - .xlsx
+    - .xls
+    - .jpg
+    - .jpeg
+    - .png
+    - .tiff
+    - .bmp
+    - .txt
+    - .md
+    - .markdown
+  chunk_size: 512
+  chunk_overlap: 50
+  max_file_size_mb: 100
